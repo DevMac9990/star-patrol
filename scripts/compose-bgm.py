@@ -44,7 +44,7 @@ def drum(start,kind):
             signal=math.sin(tau*(54*t+2.4*(1-math.exp(-t*28))))
         else:
             signal=rng.uniform(-1,1)*(.6 if kind=='snare' else .24)
-        mix[(round(start*rate)+i)%total]+=signal*env*.1
+        mix[(round(start*rate)+i)%total]+=signal*env*.1*min(1,t/.003)
 progressions={
  'lemon':[(48,[60,64,67]),(43,[59,62,67]),(45,[60,64,69]),(41,[60,65,69])],
  'snake':[(50,[62,65,69]),(46,[62,65,70]),(48,[60,64,67]),(45,[61,64,69])],
