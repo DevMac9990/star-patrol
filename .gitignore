@@ -1,3 +1,7 @@
 dist/
 node_modules/
 .DS_Store
+
+# Private recovery URLs from image generation.
+/output/imagegen/*.download.json
+/output/imagegen/*.response.json
