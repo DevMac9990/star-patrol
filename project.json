@@ -11,6 +11,7 @@
     "shape-nodes"
   ],
   "jsList": [
+    "src/music.js",
     "src/logic.js",
     "src/ui.js",
     "src/game.js"
