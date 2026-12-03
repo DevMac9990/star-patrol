@@ -1,1 +1,18 @@
-{"debugMode": 0, "showFPS": false, "frameRate": 60, "id": "gameCanvas", "renderMode": 1, "engineDir": "vendor/cocos2d", "modules": ["core", "actions", "shape-nodes"], "jsList": ["src/logic.js", "src/game.js"]}
+{
+  "debugMode": 0,
+  "showFPS": false,
+  "frameRate": 60,
+  "id": "gameCanvas",
+  "renderMode": 1,
+  "engineDir": "vendor/cocos2d",
+  "modules": [
+    "core",
+    "actions",
+    "shape-nodes"
+  ],
+  "jsList": [
+    "src/logic.js",
+    "src/ui.js",
+    "src/game.js"
+  ]
+}

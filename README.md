@@ -29,7 +29,7 @@ npm run build
 - 空格、P 或 Esc 暂停或继续，切到后台时自动暂停。
 - 右上角可开启音效。最佳纪录和音效偏好保存在浏览器本地。
 
-`src/logic.js` 是独立规则；`src/game.js` 实现 Cocos 场景、绘制、动画、输入和界面。全部视觉由本项目代码绘制，运行无需 CDN。引擎许可证保存在 `vendor/cocos2d/licenses/`。
+`src/logic.js` 是独立规则；`src/game.js` 实现 Cocos 场景、绘制、动画、输入和界面。`src/ui.js` 渲染封面、HUD、触摸按钮和弹窗；`assets/scene.svg` 是原创封面插画。采用 480 × 900 竖屏 Cocos 场景，桌面居中显示、手机等比缩放。HTML 仅承载画布、加载提示和屏幕外的辅助操作镜像。运行无需 CDN。引擎许可证保存在 `vendor/cocos2d/licenses/`。
 
 ## 在线试玩与部署
 
