@@ -5,3 +5,8 @@ node_modules/
 # Private recovery URLs from image generation.
 /output/imagegen/*.download.json
 /output/imagegen/*.response.json
+
+# Generated mini-game package and local Douyin IDE state.
+dist-douyin/
+.douyin/
+project.private.config.json
