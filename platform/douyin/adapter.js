@@ -47,12 +47,12 @@ function createDouyinEnvironment(tt, tree) {
  const touches=e=>(e.changedTouches||[]).map(t=>({identifier:t.identifier,clientX:t.clientX??t.x,clientY:t.clientY??t.y,pageX:t.clientX??t.x,pageY:t.clientY??t.y}));
  for(const [api,type] of [['onTouchStart','touchstart'],['onTouchMove','touchmove'],['onTouchEnd','touchend'],['onTouchCancel','touchcancel']])tt[api](e=>{const event=new Event(type);event.changedTouches=touches(e);event.touches=e.touches||[];screen.dispatchEvent(event);document.dispatchEvent(new Event(type==='touchstart'?'pointerdown':type==='touchend'?'pointerup':type));});
  tt.onHide(()=>{document.hidden=true;document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('blur'));});
- tt.onShow(()=>{document.hidden=false;document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('focus'));});
+ tt.onShow(options=>{if(window.DouyinSidebar)window.DouyinSidebar.show(options);document.hidden=false;document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('focus'));});
  function fitScene(scene){
   const top=Math.max(info.statusBarHeight||0,info.safeArea?.top||0)+48;
   const bottom=Math.max(12,Math.min(60,height-(info.safeArea?.bottom||height)));
   const scale=Math.min(width/480,Math.max(100,height-top-bottom)/900);
-  scene.setScaleX(scale*480/width);scene.setScaleY(scale*900/height);
+  scene.setAnchorPoint(0,0);scene.setScaleX(scale*480/width);scene.setScaleY(scale*900/height);
   scene.setPosition((width-480*scale)*.5*480/width,(bottom+(height-top-bottom-900*scale)*.5)*900/height);
   return scene;
  }
